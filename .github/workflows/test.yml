@@ -1,0 +1,36 @@
+name: Contract and fixture tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt
+      - run: python verify_contract.py
+      - run: node verify_host_simulation.mjs
+      - name: Test real binary MCP transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          python server_fixture.py --transport streamable-http --port 19099 > /tmp/fixture-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if python -c "import socket; s=socket.create_connection(('127.0.0.1',19099),1); s.close()" 2>/dev/null; then
+              python verify_fixture_live.py --port 19099
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/fixture-server.log
+          exit 1

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.token
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+.DS_Store
