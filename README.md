@@ -63,6 +63,10 @@ Version 2's four-format support has passed a local protocol/decode test, an MCP 
 
 For a real private service, OAuth is a separate requirement from the image protocol. A connection that returns 401 has not granted the client access. Use supported authentication rather than opening the media route to the public or reusing another client's token. A local test fixture establishes compatibility but cannot establish authorization for cloud user data.
 
+When authentication fails after a password or configuration change, trace the public URL through its tunnel, front end, and authentication process. Confirm the process actually serving that URL has loaded the new configuration; a healthy but different service instance does not prove it has. Complete the authorization-code and PKCE flow for each client using its supported mechanism. Avoid logging passwords, authorization codes, tokens, or private media.
+
+An image block can decode successfully and still contain a black or otherwise uninformative picture. Compare it with the source when possible before declaring a retrieval bug: a black image can be genuine content. Conversely, HTTP success and valid JPEG bytes alone do not prove that a model identified the picture.
+
 ## Verify locally
 
 ```sh

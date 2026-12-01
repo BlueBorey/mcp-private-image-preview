@@ -18,4 +18,6 @@ Test these gates separately:
 
 Use the repository's synthetic `visual_fixture` tool for compatibility testing before touching private user media. Do not reveal expected fixture content in the test prompt or let the test model inspect the fixture source. When real image authorization is missing, report the exact blocker and stop instead of substituting public images.
 
+If an authentication change appears ineffective, trace the public endpoint to the actual authentication process and confirm it loaded the new configuration. A different healthy instance does not establish this. Never log credentials or authorization artifacts. A valid but black image may be genuine source content; compare against the source before treating it as a retrieval defect or a successful visual identification.
+
 Use the smallest adequate preview resolution; increase it selectively for OCR or fine detail. Report measured response bytes and distinguish transport overhead, model vision inference, and hosting costs. Do not infer that an SDK's image support implies every client, model, or UI supports it.
