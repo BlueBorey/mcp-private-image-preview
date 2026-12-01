@@ -20,4 +20,6 @@ Use the repository's synthetic `visual_fixture` tool for compatibility testing b
 
 If an authentication change appears ineffective, trace the public endpoint to the actual authentication process and confirm it loaded the new configuration. A different healthy instance does not establish this. Never log credentials or authorization artifacts. A valid but black image may be genuine source content; compare against the source before treating it as a retrieval defect or a successful visual identification.
 
+If a host drops native MCP image results, a user-authorized private image attachment can test that host's ordinary vision input. Use a verified image obtained through the authorized source, avoid public links, and account for the receiving provider's retention rules. Report this as an attachment-based result; it does not prove the MCP image pipeline works.
+
 Use the smallest adequate preview resolution; increase it selectively for OCR or fine detail. Report measured response bytes and distinguish transport overhead, model vision inference, and hosting costs. Do not infer that an SDK's image support implies every client, model, or UI supports it.

@@ -67,6 +67,8 @@ When authentication fails after a password or configuration change, trace the pu
 
 An image block can decode successfully and still contain a black or otherwise uninformative picture. Compare it with the source when possible before declaring a retrieval bug: a black image can be genuine content. Conversely, HTTP success and valid JPEG bytes alone do not prove that a model identified the picture.
 
+If an authorized client cannot use native MCP image blocks, an ordinary private attachment can be a useful separate vision check. Obtain the image through the authorized source, use the client's supported attachment flow, and account for the receiving provider's retention policy. Passing this check does not mean the MCP image pipeline works.
+
 ## Verify locally
 
 ```sh
