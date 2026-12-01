@@ -57,7 +57,7 @@ Observed in local tests, not a guarantee for all installations:
 | Qwen Code | Native MCP tool returned both JPEGs. A separate host vision model transcribed the visuals correctly; the lead model was text-only. |
 | Hermes | Local server connection and tool discovery succeeded. Inference provider not configured during test. |
 | A mobile assistant | Local HTTP connection rejected because HTTPS was required; authenticated remote connection then failed at authentication. No model vision result. |
-| Gemini Web | One account connected the custom server over OAuth and invoked photo search. Its model reported that it could not see the returned photo content; native image understanding and embedded UI rendering were not established. Results may vary by model and host version. |
+| Gemini Web | One account connected the custom server over OAuth and invoked photo search. In Task mode the model reported it could not see its tool's photo content; the same model accurately described the same preview when uploaded as a normal attachment. The attachment route is a separate test, not native MCP image support. Embedded UI rendering was not established. Results may vary by model and host version. |
 
 Version 2's four-format support has passed a local protocol/decode test, an MCP tool-to-model blind visual test in Antigravity, and a mocked host UI lifecycle test; only version 1 JPEG rendering has been verified on the actual ChatGPT host so far. Client support for raw image results and UI can vary by model, provider, SDK and version.
 
